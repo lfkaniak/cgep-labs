@@ -1,0 +1,4 @@
+# gitleaks config — default ruleset (AWS keys, GCP service account keys,
+# GitHub tokens, private keys, etc.). Add project allowlists below if needed.
+[extend]
+useDefault = true

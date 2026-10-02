@@ -33,3 +33,11 @@ Code and evidence are kept apart on purpose: a reviewer finds every artifact for
 ## Toolchain
 
 Terraform · AWS CLI v2 · Google Cloud CLI · OPA · Conftest · Cosign
+
+## Secret scanning
+
+A [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook blocks commits that contain credentials. This repo is public and stores Terraform evidence, so the check runs before every commit. Activate it once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
