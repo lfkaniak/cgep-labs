@@ -1,0 +1,20 @@
+# Terraform working files (never publish these)
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+tfplan
+*.tfplan
+crash.log
+
+# OS noise
+.DS_Store
+
+# Local secrets (added — never publish credentials)
+.env
+.env.*
+*.pem
+*.key
+.aws/
+credentials
