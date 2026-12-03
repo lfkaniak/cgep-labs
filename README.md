@@ -19,7 +19,7 @@ Code and evidence are kept apart on purpose: a reviewer finds every artifact for
 
 | Lab | Topic | Status |
 |-----|-------|--------|
-| 2.3 | First compliant resource (AWS S3) | ⏳ |
+| 2.3 | First compliant resource (AWS S3) | ✅ |
 | 2.4 | Terraform modules for compliance (GCP) | ⏳ |
 | 2.5 | IaC as compliance evidence (AWS) | ⏳ |
 | 3.3 | Compliance policies in Rego (GCP) | ⏳ |
@@ -29,6 +29,10 @@ Code and evidence are kept apart on purpose: a reviewer finds every artifact for
 | 5.2 | AWS security services baseline | ⏳ |
 | 5.4 | GCP security services baseline | ⏳ |
 | 6.1 | Introduction to OSCAL | ⏳ |
+
+## AWS region
+
+The guides use `us-east-1`. This lab account sits under an AWS-managed organization whose service control policy denies resource creation outside `us-east-2`, so every AWS lab here runs in `us-east-2`.
 
 ## Toolchain
 
