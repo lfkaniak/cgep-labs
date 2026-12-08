@@ -1,0 +1,4 @@
+$ aws s3api delete-object --bucket cgep-lab-grc-evidence-vault-44e216b5 --key runs/test-001/bundle.tar.gz --version-id <version_id>
+
+aws: [ERROR]: An error occurred (AccessDenied) when calling the DeleteObject operation: Access Denied because object protected by object lock.
+exit code: 254
