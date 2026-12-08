@@ -52,6 +52,11 @@ jobs:
           install -m 0755 tfsec "$HOME/bin/tfsec"
           echo "$HOME/bin" >> "$GITHUB_PATH"
 
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        with:
+          cosign-release: "v3.1.3"
+
       - name: Terraform plan
         working-directory: ${{ env.TF_WORKING_DIR }}
         shell: bash
@@ -103,12 +108,40 @@ jobs:
           cp "$TF_WORKING_DIR"/plan.json evidence/lab-4-3/plan.json
           cp "$TF_WORKING_DIR"/plan.txt  evidence/lab-4-3/plan.txt
 
+      # Signs even when a gate failed: those are the runs most worth keeping.
+      - name: Bundle, sign and upload to the vault
+        id: sign
+        if: always()
+        shell: bash
+        env:
+          VAULT: ${{ vars.EVIDENCE_VAULT }}
+          RUN_ID: ${{ github.run_id }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          BUNDLE="evidence-${RUN_ID}-${SHA}.tar.gz"
+          ( cd evidence/lab-4-3 && tar czf "../../${BUNDLE}" . )
+          sha256sum "${BUNDLE}" | awk '{print $1}' > "${BUNDLE}.sha256"
+          cosign sign-blob --yes --bundle "${BUNDLE}.sig.bundle" "${BUNDLE}"
+          KEY_PREFIX="runs/${RUN_ID}"
+          for f in "${BUNDLE}" "${BUNDLE}.sha256" "${BUNDLE}.sig.bundle"; do
+            aws s3 cp "$f" "s3://${VAULT}/${KEY_PREFIX}/$f"
+          done
+          VERSION_ID=$(aws s3api head-object --bucket "${VAULT}" --key "${KEY_PREFIX}/${BUNDLE}" --query VersionId --output text)
+          printf '{"run_id":"%s","vault":"%s","bundle_key":"%s","version_id":"%s","sha256":"%s","commit":"%s"}\n' \
+            "${RUN_ID}" "${VAULT}" "${KEY_PREFIX}/${BUNDLE}" "${VERSION_ID}" "$(cat "${BUNDLE}.sha256")" "${SHA}" > receipt.json
+          aws s3 cp receipt.json "s3://${VAULT}/${KEY_PREFIX}/receipt.json"
+          mkdir -p evidence/lab-4-4
+          cp receipt.json evidence/lab-4-4/receipt.json
+
       - name: Upload evidence artifact
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: grc-evidence-${{ github.run_id }}
-          path: evidence/lab-4-3/
+          path: |
+            evidence/lab-4-3/
+            evidence/lab-4-4/
           retention-days: 90
 
       - name: Comment on PR
@@ -119,9 +152,20 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
           CONFTEST: ${{ steps.conftest.outcome }}
           TFSEC: ${{ steps.tfsec.outcome }}
+          SIGN: ${{ steps.sign.outcome }}
         run: |
           gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "## GRC gate run $GITHUB_RUN_ID
 
           - Conftest: \`$CONFTEST\`
           - tfsec: \`$TFSEC\`
+          - Sign and vault upload: \`$SIGN\`
           - Evidence: workflow artifact \`grc-evidence-$GITHUB_RUN_ID\`"
+
+      - name: Enforce gate
+        if: always()
+        shell: bash
+        env:
+          CONFTEST: ${{ steps.conftest.outcome }}
+          TFSEC: ${{ steps.tfsec.outcome }}
+          SIGN: ${{ steps.sign.outcome }}
+        run: test "$CONFTEST" = success && test "$TFSEC" = success && test "$SIGN" = success
