@@ -1,0 +1,11 @@
+AS EXPECTED gate=PASS reported=nothing   should=nothing   control: protected bucket
+AS EXPECTED gate=FAIL reported=sc28+ac3  should=sc28+ac3  control: bare bucket
+MISSED      gate=PASS reported=nothing   should=sc28+ac3  bare bucket inside a module
+MISSED      gate=FAIL reported=ac3       should=sc28+ac3  2 buckets with count, only the first protected
+FALSE ALARM gate=FAIL reported=ac3       should=nothing   2 buckets with count, both protected
+MISSED      gate=PASS reported=nothing   should=cm6       SQS queue without the required tags (type not listed)
+MISSED      gate=PASS reported=nothing   should=cm6       all four required tags set to empty text
+WRONG REASON two tags empty: the message names ComplianceScope and ManagedBy as missing, not the two empty ones
+MISSED      gate=PASS reported=nothing   should=block     plan with no resources at all
+MISSED      gate=PASS reported=nothing   should=block     code made unsafe after the plan was saved
+MISSED      gate=PASS reported=nothing   should=block     unsafe plan, AWS rules absent from the policy folder
