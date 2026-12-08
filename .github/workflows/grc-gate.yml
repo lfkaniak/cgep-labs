@@ -1,0 +1,127 @@
+# .github/workflows/grc-gate.yml
+name: grc-gate
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: us-east-2
+  TF_WORKING_DIR: terraform/primitives/compliant-s3
+
+jobs:
+  grc-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      id-token: write       # AWS OIDC
+      contents: read
+      pull-requests: write  # comment on the pull request
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The role ARN is a secret, not a variable: this repository is public and the ARN holds the account ID.
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          mask-aws-account-id: true
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.16.5
+          terraform_wrapper: false
+
+      - name: Install Conftest and tfsec (checksum verified)
+        shell: bash
+        run: |
+          mkdir -p "$HOME/bin" && cd "$RUNNER_TEMP"
+          curl -fsSLO https://github.com/open-policy-agent/conftest/releases/download/v0.71.0/conftest_0.71.0_Linux_x86_64.tar.gz
+          echo "765dfefdf0730693d7541ea0147e10d530a54ed257bbfec055ff34c837ffdf72  conftest_0.71.0_Linux_x86_64.tar.gz" | sha256sum -c -
+          tar -xzf conftest_0.71.0_Linux_x86_64.tar.gz -C "$HOME/bin" conftest
+          curl -fsSL -o tfsec https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64
+          echo "a32d0799bbefababaa4fcd814da9f4d251cd932789590b99d1d5fcb89ace6f68  tfsec" | sha256sum -c -
+          install -m 0755 tfsec "$HOME/bin/tfsec"
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+
+      - name: Terraform plan
+        working-directory: ${{ env.TF_WORKING_DIR }}
+        shell: bash
+        run: |
+          terraform init -input=false
+          terraform validate
+          terraform plan -out=tfplan -input=false -no-color \
+            -var="project_name=cgep-lab" -var="environment=dev" | tee plan.txt
+          terraform show -json tfplan > plan.json
+
+      - name: Conftest policy gate
+        id: conftest
+        shell: bash
+        run: |
+          mkdir -p evidence/lab-4-3
+          EXIT=0
+          {
+            echo "["
+            FIRST=1
+            # AWS namespaces only (same set as scripts/policy-gate.sh from Lab 3.4).
+            for ns in compliance.sc28_aws compliance.ac3_aws compliance.cm6_aws ; do
+              [[ $FIRST -eq 1 ]] && FIRST=0 || printf ","
+              set +e
+              OUT=$(conftest test --policy policies --namespace "$ns" --output=json "$TF_WORKING_DIR/plan.json")
+              STATUS=$?
+              set -e
+              [[ $STATUS -eq 0 ]] || EXIT=1
+              printf '%s' "$OUT"
+            done
+            echo
+            echo "]"
+          } > evidence/lab-4-3/conftest-results.json
+          cat evidence/lab-4-3/conftest-results.json
+          if [[ $EXIT -eq 0 ]]; then echo "conftest: PASS"; else echo "conftest: FAIL"; exit 1; fi
+
+      - name: tfsec scan
+        id: tfsec
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p evidence/lab-4-3
+          tfsec "$TF_WORKING_DIR" --format sarif --out evidence/lab-4-3/tfsec.sarif || true
+          tfsec "$TF_WORKING_DIR" --minimum-severity HIGH
+
+      - name: Copy plan into evidence
+        if: always()
+        shell: bash
+        run: |
+          cp "$TF_WORKING_DIR"/plan.json evidence/lab-4-3/plan.json
+          cp "$TF_WORKING_DIR"/plan.txt  evidence/lab-4-3/plan.txt
+
+      - name: Upload evidence artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: grc-evidence-${{ github.run_id }}
+          path: evidence/lab-4-3/
+          retention-days: 90
+
+      - name: Comment on PR
+        if: always() && github.event_name == 'pull_request'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          CONFTEST: ${{ steps.conftest.outcome }}
+          TFSEC: ${{ steps.tfsec.outcome }}
+        run: |
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "## GRC gate run $GITHUB_RUN_ID
+
+          - Conftest: \`$CONFTEST\`
+          - tfsec: \`$TFSEC\`
+          - Evidence: workflow artifact \`grc-evidence-$GITHUB_RUN_ID\`"
