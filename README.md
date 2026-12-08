@@ -35,7 +35,7 @@ Code and evidence are kept apart on purpose: a reviewer finds every artifact for
 | 2.3 | First compliant resource (AWS S3) | Can storage be safe from the moment it is born? | ✅ | [Read](docs/lab-2-3.md) |
 | 2.4 | Terraform modules for compliance (GCP) | Can a safe pattern be reused so users cannot switch safety off? | ⏳ | |
 | 2.5 | IaC as compliance evidence (AWS) | Can proof be stored so it is hard to erase? | ✅ | [Read](docs/lab-2-5.md) |
-| 3.3 | Compliance policies in Rego (GCP) | Can a computer read a plan and reject an unsafe one? | ⏳ | |
+| 3.3 | Compliance policies in Rego (GCP) | Can a computer read a plan and reject an unsafe one? | ✅ | [Read](docs/lab-3-3.md) |
 | 3.4 | Policy as code with Terraform via Conftest (AWS) | Can the same rule protect a different cloud? | ⏳ | |
 | 4.3 | GRC evidence pipeline (AWS + GitHub Actions) | Can checks and proof run on every change? | ⏳ | |
 | 4.4 | Evidence management and chain of custody (AWS) | Can anyone verify the proof was not altered? | ⏳ | |

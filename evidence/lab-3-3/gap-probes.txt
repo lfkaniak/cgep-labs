@@ -1,0 +1,5 @@
+CAUGHT  baseline: tcp port 22 open to the world
+MISSED  port range 20-25 (contains 22)
+MISSED  all TCP ports (no ports listed)
+MISSED  IPv6 open to the world (::/0)
+MISSED  open firewall inside a module

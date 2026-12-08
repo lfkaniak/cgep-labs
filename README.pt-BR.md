@@ -35,7 +35,7 @@ Código e evidência ficam separados de propósito: o revisor encontra tudo o qu
 | 2.3 | Primeiro recurso em conformidade (AWS S3) | Um armazenamento pode nascer seguro? | ✅ | [Ler](docs/lab-2-3.pt-BR.md) |
 | 2.4 | Módulos Terraform para conformidade (GCP) | Um padrão seguro pode ser reutilizado sem que o usuário desligue a segurança? | ⏳ | |
 | 2.5 | Infraestrutura como código como evidência (AWS) | A prova pode ser guardada de forma difícil de apagar? | ✅ | [Ler](docs/lab-2-5.pt-BR.md) |
-| 3.3 | Políticas de conformidade em Rego (GCP) | Um computador pode ler um plano e recusar o que é inseguro? | ⏳ | |
+| 3.3 | Políticas de conformidade em Rego (GCP) | Um computador pode ler um plano e recusar o que é inseguro? | ✅ | [Ler](docs/lab-3-3.pt-BR.md) |
 | 3.4 | Política como código com Terraform via Conftest (AWS) | A mesma regra pode proteger outra nuvem? | ⏳ | |
 | 4.3 | Esteira de evidências de GRC (AWS + GitHub Actions) | Verificações e provas podem rodar a cada mudança? | ⏳ | |
 | 4.4 | Gestão de evidências e cadeia de custódia (AWS) | Qualquer pessoa pode verificar que a prova não foi alterada? | ⏳ | |
