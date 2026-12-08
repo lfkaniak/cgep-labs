@@ -4,9 +4,20 @@ Lab work for the **Certified GRC Engineering Professional (CGEP)** program by th
 
 Compliance as code: infrastructure built with Terraform, controls enforced with policy as code (OPA/Rego, Conftest), and evidence captured, signed and kept with chain of custody.
 
+## In plain words
+
+Companies promise to protect data. This repository practises how to **keep that promise automatically and prove it**:
+
+1. **Describe** safe infrastructure in text files, so safety does not depend on memory.
+2. **Check** the description against rules before anything is built.
+3. **Keep proof** of what was built, in a place where it is hard to erase.
+
+Each finished lab has a page written with the Feynman method: a plain explanation first, the technical detail next, and an honest list of what the lab does **not** prove.
+
 ## Layout
 
 ```
+docs/                   One plain-language explanation per finished lab
 terraform/primitives/   Standalone units deployed directly
 terraform/modules/      Reusable compliance modules
 scripts/                Shared scripts
@@ -17,18 +28,18 @@ Code and evidence are kept apart on purpose: a reviewer finds every artifact for
 
 ## Labs
 
-| Lab | Topic | Status |
-|-----|-------|--------|
-| 2.3 | First compliant resource (AWS S3) | ✅ |
-| 2.4 | Terraform modules for compliance (GCP) | ⏳ |
-| 2.5 | IaC as compliance evidence (AWS) | ⏳ |
-| 3.3 | Compliance policies in Rego (GCP) | ⏳ |
-| 3.4 | Policy as code with Terraform via Conftest (AWS) | ⏳ |
-| 4.3 | GRC evidence pipeline (AWS + GitHub Actions) | ⏳ |
-| 4.4 | Evidence management and chain of custody (AWS) | ⏳ |
-| 5.2 | AWS security services baseline | ⏳ |
-| 5.4 | GCP security services baseline | ⏳ |
-| 6.1 | Introduction to OSCAL | ⏳ |
+| Lab | Topic | The question it answers | Status | Explanation |
+|-----|-------|-------------------------|--------|-------------|
+| 2.3 | First compliant resource (AWS S3) | Can storage be safe from the moment it is born? | ✅ | [Read](docs/lab-2-3.md) |
+| 2.4 | Terraform modules for compliance (GCP) | Can a safe pattern be reused so users cannot switch safety off? | ⏳ | |
+| 2.5 | IaC as compliance evidence (AWS) | Can proof be stored so it is hard to erase? | ✅ | [Read](docs/lab-2-5.md) |
+| 3.3 | Compliance policies in Rego (GCP) | Can a computer read a plan and reject an unsafe one? | ⏳ | |
+| 3.4 | Policy as code with Terraform via Conftest (AWS) | Can the same rule protect a different cloud? | ⏳ | |
+| 4.3 | GRC evidence pipeline (AWS + GitHub Actions) | Can checks and proof run on every change? | ⏳ | |
+| 4.4 | Evidence management and chain of custody (AWS) | Can anyone verify the proof was not altered? | ⏳ | |
+| 5.2 | AWS security services baseline | Can AWS watch the account continuously? | ⏳ | |
+| 5.4 | GCP security services baseline | Can Google Cloud do the same? | ⏳ | |
+| 6.1 | Introduction to OSCAL | Can compliance documents be read by machines? | ⏳ | |
 
 ## AWS region
 
