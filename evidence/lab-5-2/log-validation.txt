@@ -1,0 +1,8 @@
+# aws cloudtrail validate-logs, run 2026-12-08T21:09:50Z
+Validating log files for trail arn:aws:cloudtrail:us-east-2:<account>:trail/cgep-lab-mgmt between 2026-12-08T19:42:00Z and 2026-12-08T21:09:50Z
+
+Results requested for 2026-12-08T19:42:00Z to 2026-12-08T21:09:50Z
+Results found for 2026-12-08T19:42:00Z to 2026-12-08T20:42:01Z:
+
+2/2 digest files valid
+12/12 log files valid

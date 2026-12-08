@@ -1,0 +1,29 @@
+# Lab 5.2 verification, captured 2026-12-08T20:17:14Z, region us-east-2
+
+## CloudTrail status
+{
+    "IsLogging": true,
+    "LatestDeliveryTime": "2026-12-08T17:14:20.774000-03:00",
+    "LatestDigestDeliveryTime": "2026-12-08T16:50:05.665000-03:00",
+    "LatestDeliveryError": null
+}
+
+## Trail settings
+{
+    "MultiRegion": true,
+    "LogFileValidation": true,
+    "HomeRegion": "us-east-2"
+}
+
+## Security Hub
+{
+    "SubscribedAt": "2026-12-08T20:04:46.261Z"
+}
+aws-foundational-security-best-practices/v/1.0.0	READY
+nist-800-53/v/5.0.0	READY
+
+## AWS Config
+{
+    "recording": true,
+    "lastStatus": "SUCCESS"
+}

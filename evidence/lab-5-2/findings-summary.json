@@ -1,0 +1,15 @@
+{
+  "capturedAt": "2026-12-08T20:34:42.702Z",
+  "region": "us-east-2",
+  "activeFindings": 35,
+  "distinctControls": 31,
+  "byComplianceStatus": {
+    "FAILED": 22,
+    "PASSED": 13
+  },
+  "failedBySeverity": {
+    "HIGH": 6,
+    "MEDIUM": 15,
+    "CRITICAL": 1
+  }
+}

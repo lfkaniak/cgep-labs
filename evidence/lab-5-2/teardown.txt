@@ -1,0 +1,11 @@
+# Lab 5.2 teardown of billed services, checked 2026-12-08T20:35:43Z, region us-east-2
+terraform apply (destroy plan): 11 resources destroyed at 2026-12-08T20:35Z
+security hub: is not subscribed to AWS Security Hub CSPM
+config recorders: 0
+config delivery channels: 0
+guardduty detectors: 0
+
+# CloudTrail and its log bucket, checked 2026-12-08T21:10:20Z
+terraform destroy: remaining resources in state = 0
+trails in us-east-2: 0
+lab 5.2 buckets left: 0

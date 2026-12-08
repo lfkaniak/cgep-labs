@@ -1,0 +1,983 @@
+{
+  "source": "AWS Security Hub get-findings",
+  "redaction": "allowlisted fields only",
+  "count": 35,
+  "findings": [
+    {
+      "title": "Block public access settings should be enabled for Amazon EBS snapshots",
+      "controlId": "EC2.182",
+      "severity": "HIGH",
+      "complianceStatus": "FAILED",
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0"
+      ],
+      "resourceTypes": [
+        "AwsEc2SnapshotBlockPublicAccess"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:26:45.205Z",
+      "updatedAt": "2026-12-08T20:26:45.205Z"
+    },
+    {
+      "title": "Athena workgroups should have logging enabled",
+      "controlId": "Athena.4",
+      "severity": "INFORMATIONAL",
+      "complianceStatus": "PASSED",
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAthenaWorkGroup"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "RESOLVED",
+      "createdAt": "2026-12-08T20:26:44.915Z",
+      "updatedAt": "2026-12-08T20:26:44.915Z"
+    },
+    {
+      "title": "EC2 VPC Block Public Access settings should block internet gateway traffic",
+      "controlId": "EC2.172",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0"
+      ],
+      "resourceTypes": [
+        "AwsEc2VPCBlockPublicAccessOptions"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:26:34.725Z",
+      "updatedAt": "2026-12-08T20:26:34.725Z"
+    },
+    {
+      "title": "AWS account should be part of an AWS Organizations organization",
+      "controlId": "Account.2",
+      "severity": "INFORMATIONAL",
+      "complianceStatus": "PASSED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 CA-9(1)",
+        "NIST.800-53.r5 CM-2"
+      ],
+      "standards": [
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "RESOLVED",
+      "createdAt": "2026-12-08T20:16:27.948Z",
+      "updatedAt": "2026-12-08T20:16:27.948Z"
+    },
+    {
+      "title": "Amazon EC2 should be configured to use VPC endpoints that are created for the Amazon EC2 service",
+      "controlId": "EC2.10",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsEc2Vpc"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:16:03.331Z",
+      "updatedAt": "2026-12-08T20:16:03.331Z"
+    },
+    {
+      "title": "VPCs should be configured with an interface endpoint for Systems Manager Incident Manager Contacts",
+      "controlId": "EC2.58",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsEc2Vpc"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:16:02.051Z",
+      "updatedAt": "2026-12-08T20:16:02.051Z"
+    },
+    {
+      "title": "SSM Automation should have CloudWatch logging enabled",
+      "controlId": "SSM.6",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:16:01.854Z",
+      "updatedAt": "2026-12-08T20:16:01.854Z"
+    },
+    {
+      "title": "Security contact information should be provided for an AWS account.",
+      "controlId": "Account.1",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 CM-2",
+        "NIST.800-53.r5 CM-2(2)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:16:01.572Z",
+      "updatedAt": "2026-12-08T20:16:01.572Z"
+    },
+    {
+      "title": "VPCs should be configured with an interface endpoint for ECR API",
+      "controlId": "EC2.55",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsEc2Vpc"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:16:01.295Z",
+      "updatedAt": "2026-12-08T20:16:01.295Z"
+    },
+    {
+      "title": "Amazon Inspector EC2 scanning should be enabled",
+      "controlId": "Inspector.1",
+      "severity": "HIGH",
+      "complianceStatus": "FAILED",
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:16:00.653Z",
+      "updatedAt": "2026-12-08T20:16:00.653Z"
+    },
+    {
+      "title": "Password policies for IAM users should have strong configurations",
+      "controlId": "IAM.7",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-2(1)",
+        "NIST.800-53.r5 AC-2(3)",
+        "NIST.800-53.r5 AC-3(15)",
+        "NIST.800-53.r5 IA-5(1)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:59.861Z",
+      "updatedAt": "2026-12-08T20:15:59.861Z"
+    },
+    {
+      "title": "Amazon EMR block public access setting should be enabled",
+      "controlId": "EMR.2",
+      "severity": "INFORMATIONAL",
+      "complianceStatus": "PASSED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)",
+        "NIST.800-53.r5 SC-7(9)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "RESOLVED",
+      "createdAt": "2026-12-08T20:15:59.784Z",
+      "updatedAt": "2026-12-08T20:15:59.784Z"
+    },
+    {
+      "title": "S3 general purpose buckets should block public write access",
+      "controlId": "S3.3",
+      "severity": "INFORMATIONAL",
+      "complianceStatus": "PASSED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)",
+        "NIST.800-53.r5 SC-7(9)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsS3Bucket"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "RESOLVED",
+      "createdAt": "2026-12-08T20:15:59.411Z",
+      "updatedAt": "2026-12-08T20:15:59.411Z"
+    },
+    {
+      "title": "S3 general purpose buckets should block public write access",
+      "controlId": "S3.3",
+      "severity": "INFORMATIONAL",
+      "complianceStatus": "PASSED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)",
+        "NIST.800-53.r5 SC-7(9)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsS3Bucket"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "RESOLVED",
+      "createdAt": "2026-12-08T20:15:59.411Z",
+      "updatedAt": "2026-12-08T20:15:59.411Z"
+    },
+    {
+      "title": "S3 general purpose buckets should block public write access",
+      "controlId": "S3.3",
+      "severity": "INFORMATIONAL",
+      "complianceStatus": "PASSED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)",
+        "NIST.800-53.r5 SC-7(9)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsS3Bucket"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "RESOLVED",
+      "createdAt": "2026-12-08T20:15:59.410Z",
+      "updatedAt": "2026-12-08T20:15:59.410Z"
+    },
+    {
+      "title": "Amazon Inspector ECR scanning should be enabled",
+      "controlId": "Inspector.2",
+      "severity": "HIGH",
+      "complianceStatus": "FAILED",
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:58.932Z",
+      "updatedAt": "2026-12-08T20:15:58.932Z"
+    },
+    {
+      "title": "CloudTrail should have encryption at-rest enabled",
+      "controlId": "CloudTrail.2",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AU-9",
+        "NIST.800-53.r5 CA-9(1)",
+        "NIST.800-53.r5 CM-3(6)",
+        "NIST.800-53.r5 SC-13",
+        "NIST.800-53.r5 SC-28",
+        "NIST.800-53.r5 SC-28(1)",
+        "NIST.800-53.r5 SC-7(10)",
+        "NIST.800-53.r5 SI-7(6)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsCloudTrailTrail"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:57.932Z",
+      "updatedAt": "2026-12-08T20:15:57.932Z"
+    },
+    {
+      "title": "SSM documents should have the block public sharing setting enabled",
+      "controlId": "SSM.7",
+      "severity": "CRITICAL",
+      "complianceStatus": "FAILED",
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:57.179Z",
+      "updatedAt": "2026-12-08T20:15:57.179Z"
+    },
+    {
+      "title": "S3 general purpose buckets should block public read access",
+      "controlId": "S3.2",
+      "severity": "INFORMATIONAL",
+      "complianceStatus": "PASSED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)",
+        "NIST.800-53.r5 SC-7(9)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsS3Bucket"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "RESOLVED",
+      "createdAt": "2026-12-08T20:15:56.583Z",
+      "updatedAt": "2026-12-08T20:15:56.583Z"
+    },
+    {
+      "title": "S3 general purpose buckets should block public read access",
+      "controlId": "S3.2",
+      "severity": "INFORMATIONAL",
+      "complianceStatus": "PASSED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)",
+        "NIST.800-53.r5 SC-7(9)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsS3Bucket"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "RESOLVED",
+      "createdAt": "2026-12-08T20:15:56.582Z",
+      "updatedAt": "2026-12-08T20:15:56.582Z"
+    },
+    {
+      "title": "S3 general purpose buckets should block public read access",
+      "controlId": "S3.2",
+      "severity": "INFORMATIONAL",
+      "complianceStatus": "PASSED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)",
+        "NIST.800-53.r5 SC-7(9)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsS3Bucket"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "RESOLVED",
+      "createdAt": "2026-12-08T20:15:56.582Z",
+      "updatedAt": "2026-12-08T20:15:56.582Z"
+    },
+    {
+      "title": "EBS default encryption should be enabled",
+      "controlId": "EC2.7",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 CA-9(1)",
+        "NIST.800-53.r5 CM-3(6)",
+        "NIST.800-53.r5 SC-13",
+        "NIST.800-53.r5 SC-28",
+        "NIST.800-53.r5 SC-28(1)",
+        "NIST.800-53.r5 SC-7(10)",
+        "NIST.800-53.r5 SI-7(6)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:55.667Z",
+      "updatedAt": "2026-12-08T20:15:55.667Z"
+    },
+    {
+      "title": "VPCs should be configured with an interface endpoint for Systems Manager",
+      "controlId": "EC2.57",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsEc2Vpc"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:53.573Z",
+      "updatedAt": "2026-12-08T20:15:53.573Z"
+    },
+    {
+      "title": "CloudTrail trails should be integrated with Amazon CloudWatch Logs",
+      "controlId": "CloudTrail.5",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-2(4)",
+        "NIST.800-53.r5 AC-4(26)",
+        "NIST.800-53.r5 AC-6(9)",
+        "NIST.800-53.r5 AU-10",
+        "NIST.800-53.r5 AU-12",
+        "NIST.800-53.r5 AU-2",
+        "NIST.800-53.r5 AU-3",
+        "NIST.800-53.r5 AU-6(1)",
+        "NIST.800-53.r5 AU-6(3)",
+        "NIST.800-53.r5 AU-6(4)",
+        "NIST.800-53.r5 AU-6(5)",
+        "NIST.800-53.r5 AU-7(1)",
+        "NIST.800-53.r5 CA-7",
+        "NIST.800-53.r5 SC-7(9)",
+        "NIST.800-53.r5 SI-20",
+        "NIST.800-53.r5 SI-3(8)",
+        "NIST.800-53.r5 SI-4(20)",
+        "NIST.800-53.r5 SI-4(5)",
+        "NIST.800-53.r5 SI-7(8)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsCloudTrailTrail"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:53.492Z",
+      "updatedAt": "2026-12-08T20:15:53.492Z"
+    },
+    {
+      "title": "GuardDuty should be enabled",
+      "controlId": "GuardDuty.1",
+      "severity": "HIGH",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-2(12)",
+        "NIST.800-53.r5 AU-6(1)",
+        "NIST.800-53.r5 AU-6(5)",
+        "NIST.800-53.r5 CA-7",
+        "NIST.800-53.r5 CM-8(3)",
+        "NIST.800-53.r5 RA-3(4)",
+        "NIST.800-53.r5 SA-11(1)",
+        "NIST.800-53.r5 SA-11(6)",
+        "NIST.800-53.r5 SA-15(2)",
+        "NIST.800-53.r5 SA-15(8)",
+        "NIST.800-53.r5 SA-8(19)",
+        "NIST.800-53.r5 SA-8(21)",
+        "NIST.800-53.r5 SA-8(25)",
+        "NIST.800-53.r5 SC-5",
+        "NIST.800-53.r5 SC-5(1)",
+        "NIST.800-53.r5 SC-5(3)",
+        "NIST.800-53.r5 SI-20",
+        "NIST.800-53.r5 SI-3(8)",
+        "NIST.800-53.r5 SI-4",
+        "NIST.800-53.r5 SI-4(1)",
+        "NIST.800-53.r5 SI-4(13)",
+        "NIST.800-53.r5 SI-4(2)",
+        "NIST.800-53.r5 SI-4(22)",
+        "NIST.800-53.r5 SI-4(25)",
+        "NIST.800-53.r5 SI-4(4)",
+        "NIST.800-53.r5 SI-4(5)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:53.434Z",
+      "updatedAt": "2026-12-08T20:15:53.434Z"
+    },
+    {
+      "title": "Amazon Inspector Lambda code scanning should be enabled",
+      "controlId": "Inspector.3",
+      "severity": "HIGH",
+      "complianceStatus": "FAILED",
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:53.294Z",
+      "updatedAt": "2026-12-08T20:15:53.294Z"
+    },
+    {
+      "title": "VPCs should be configured with an interface endpoint for Systems Manager Incident Manager",
+      "controlId": "EC2.60",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsEc2Vpc"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:53.230Z",
+      "updatedAt": "2026-12-08T20:15:53.230Z"
+    },
+    {
+      "title": "IAM root user access key should not exist",
+      "controlId": "IAM.4",
+      "severity": "INFORMATIONAL",
+      "complianceStatus": "PASSED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-2(1)",
+        "NIST.800-53.r5 AC-3(15)",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 AC-6(10)",
+        "NIST.800-53.r5 AC-6(2)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "RESOLVED",
+      "createdAt": "2026-12-08T20:15:52.764Z",
+      "updatedAt": "2026-12-08T20:15:52.764Z"
+    },
+    {
+      "title": "S3 general purpose buckets should have block public access settings enabled",
+      "controlId": "S3.1",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)",
+        "NIST.800-53.r5 SC-7(9)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:51.679Z",
+      "updatedAt": "2026-12-08T20:15:51.679Z"
+    },
+    {
+      "title": "CloudTrail should be enabled and configured with at least one multi-Region trail that includes read and write management events",
+      "controlId": "CloudTrail.1",
+      "severity": "INFORMATIONAL",
+      "complianceStatus": "PASSED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-2(4)",
+        "NIST.800-53.r5 AC-4(26)",
+        "NIST.800-53.r5 AC-6(9)",
+        "NIST.800-53.r5 AU-10",
+        "NIST.800-53.r5 AU-12",
+        "NIST.800-53.r5 AU-2",
+        "NIST.800-53.r5 AU-3",
+        "NIST.800-53.r5 AU-6(3)",
+        "NIST.800-53.r5 AU-6(4)",
+        "NIST.800-53.r5 AU-14(1)",
+        "NIST.800-53.r5 CA-7",
+        "NIST.800-53.r5 SC-7(9)",
+        "NIST.800-53.r5 SI-3(8)",
+        "NIST.800-53.r5 SI-4(20)",
+        "NIST.800-53.r5 SI-7(8)",
+        "NIST.800-53.r5 SA-8(22)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "RESOLVED",
+      "createdAt": "2026-12-08T20:15:51.400Z",
+      "updatedAt": "2026-12-08T20:15:51.400Z"
+    },
+    {
+      "title": "EBS snapshots should not be configured to be publicly restorable",
+      "controlId": "EC2.1",
+      "severity": "INFORMATIONAL",
+      "complianceStatus": "PASSED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)",
+        "NIST.800-53.r5 SC-7(9)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "RESOLVED",
+      "createdAt": "2026-12-08T20:15:51.313Z",
+      "updatedAt": "2026-12-08T20:15:51.313Z"
+    },
+    {
+      "title": "Macie should be enabled",
+      "controlId": "Macie.1",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 CA-7",
+        "NIST.800-53.r5 CA-9(1)",
+        "NIST.800-53.r5 RA-5",
+        "NIST.800-53.r5 SA-8(19)",
+        "NIST.800-53.r5 SI-4"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:50.924Z",
+      "updatedAt": "2026-12-08T20:15:50.924Z"
+    },
+    {
+      "title": "VPCs should be configured with an interface endpoint for Docker Registry",
+      "controlId": "EC2.56",
+      "severity": "MEDIUM",
+      "complianceStatus": "FAILED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AC-21",
+        "NIST.800-53.r5 AC-3",
+        "NIST.800-53.r5 AC-3(7)",
+        "NIST.800-53.r5 AC-4",
+        "NIST.800-53.r5 AC-4(21)",
+        "NIST.800-53.r5 AC-6",
+        "NIST.800-53.r5 SC-7",
+        "NIST.800-53.r5 SC-7(11)",
+        "NIST.800-53.r5 SC-7(16)",
+        "NIST.800-53.r5 SC-7(20)",
+        "NIST.800-53.r5 SC-7(21)",
+        "NIST.800-53.r5 SC-7(3)",
+        "NIST.800-53.r5 SC-7(4)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsEc2Vpc"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:50.372Z",
+      "updatedAt": "2026-12-08T20:15:50.372Z"
+    },
+    {
+      "title": "Amazon Inspector Lambda standard scanning should be enabled",
+      "controlId": "Inspector.4",
+      "severity": "HIGH",
+      "complianceStatus": "FAILED",
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0"
+      ],
+      "resourceTypes": [
+        "AwsAccount"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "NEW",
+      "createdAt": "2026-12-08T20:15:48.264Z",
+      "updatedAt": "2026-12-08T20:15:48.264Z"
+    },
+    {
+      "title": "CloudTrail log file validation should be enabled",
+      "controlId": "CloudTrail.4",
+      "severity": "INFORMATIONAL",
+      "complianceStatus": "PASSED",
+      "relatedRequirements": [
+        "NIST.800-53.r5 AU-9",
+        "NIST.800-53.r5 SI-4",
+        "NIST.800-53.r5 SI-7(1)",
+        "NIST.800-53.r5 SI-7(3)",
+        "NIST.800-53.r5 SI-7(7)"
+      ],
+      "standards": [
+        "standards/aws-foundational-security-best-practices/v/1.0.0",
+        "standards/nist-800-53/v/5.0.0"
+      ],
+      "resourceTypes": [
+        "AwsCloudTrailTrail"
+      ],
+      "region": "us-east-2",
+      "recordState": "ACTIVE",
+      "workflowStatus": "RESOLVED",
+      "createdAt": "2026-12-08T20:15:45.185Z",
+      "updatedAt": "2026-12-08T20:15:45.185Z"
+    }
+  ]
+}

@@ -21,6 +21,7 @@ Each finished lab has a page written with the Feynman method: a plain explanatio
 ```
 docs/                   One plain-language explanation per finished lab
 terraform/primitives/   Standalone units deployed directly
+terraform/baselines/    Account-wide configuration
 terraform/modules/      Reusable compliance modules
 scripts/                Shared scripts
 evidence/lab-X-Y/       Captured proof, one folder per lab
@@ -39,13 +40,13 @@ Code and evidence are kept apart on purpose: a reviewer finds every artifact for
 | 3.4 | Policy as code with Terraform via Conftest (AWS) | Can the same rule protect a different cloud? | ✅ | [Read](docs/lab-3-4.md) |
 | 4.3 | GRC evidence pipeline (AWS + GitHub Actions) | Can checks and proof run on every change? | ✅ | [Read](docs/lab-4-3.md) |
 | 4.4 | Evidence management and chain of custody (AWS) | Can anyone verify the proof was not altered? | ✅ | [Read](docs/lab-4-4.md) |
-| 5.2 | AWS security services baseline | Can AWS watch the account continuously? | ⏳ | |
+| 5.2 | AWS security services baseline | Can AWS watch the account continuously? | ✅ | [Read](docs/lab-5-2.md) |
 | 5.4 | GCP security services baseline | Can Google Cloud do the same? | ⏳ | |
 | 6.1 | Introduction to OSCAL | Can compliance documents be read by machines? | ⏳ | |
 
 ## AWS region
 
-Picture a building where management opens only one floor for construction work. The guides use `us-east-1`. This lab account sits under an AWS-managed organization whose service control policy denies resource creation outside `us-east-2`, so every AWS lab here runs in `us-east-2`.
+Picture a building where management opens only one floor for construction work. The guides use `us-east-1`. This lab account sits under an organization whose service control policy denies resource creation outside `us-east-2`, so every AWS lab here runs in `us-east-2`.
 
 ## Toolchain
 

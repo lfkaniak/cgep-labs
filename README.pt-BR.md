@@ -21,6 +21,7 @@ Cada lab concluído tem uma página escrita com o método Feynman: primeiro a ex
 ```
 docs/                   Uma explicação em linguagem simples por lab concluído
 terraform/primitives/   Unidades independentes, aplicadas diretamente
+terraform/baselines/    Configuração da conta inteira
 terraform/modules/      Módulos reutilizáveis de conformidade
 scripts/                Scripts compartilhados
 evidence/lab-X-Y/       Provas coletadas, uma pasta por lab
@@ -39,13 +40,13 @@ Código e evidência ficam separados de propósito: o revisor encontra tudo o qu
 | 3.4 | Política como código com Terraform via Conftest (AWS) | A mesma regra pode proteger outra nuvem? | ✅ | [Ler](docs/lab-3-4.pt-BR.md) |
 | 4.3 | Esteira de evidências de GRC (AWS + GitHub Actions) | Verificações e provas podem rodar a cada mudança? | ✅ | [Ler](docs/lab-4-3.pt-BR.md) |
 | 4.4 | Gestão de evidências e cadeia de custódia (AWS) | Qualquer pessoa pode verificar que a prova não foi alterada? | ✅ | [Ler](docs/lab-4-4.pt-BR.md) |
-| 5.2 | Base de serviços de segurança da AWS | A AWS pode vigiar a conta continuamente? | ⏳ | |
+| 5.2 | Base de serviços de segurança da AWS | A AWS pode vigiar a conta continuamente? | ✅ | [Ler](docs/lab-5-2.pt-BR.md) |
 | 5.4 | Base de serviços de segurança do GCP | O Google Cloud pode fazer o mesmo? | ⏳ | |
 | 6.1 | Introdução ao OSCAL | Documentos de conformidade podem ser lidos por máquinas? | ⏳ | |
 
 ## Região da AWS
 
-Pense em um prédio onde a administração só libera um andar para obras. Os guias usam `us-east-1`, mas esta conta de laboratório está sob uma organização gerenciada pela AWS cuja política de controle de serviços nega a criação de recursos fora de `us-east-2`. Por isso todo lab de AWS roda em `us-east-2`.
+Pense em um prédio onde a administração só libera um andar para obras. Os guias usam `us-east-1`, mas esta conta de laboratório está sob uma organização cuja política de controle de serviços nega a criação de recursos fora de `us-east-2`. Por isso todo lab de AWS roda em `us-east-2`.
 
 ## Ferramentas
 
