@@ -37,7 +37,7 @@ Code and evidence are kept apart on purpose: a reviewer finds every artifact for
 | 2.5 | IaC as compliance evidence (AWS) | Can proof be stored so it is hard to erase? | ✅ | [Read](docs/lab-2-5.md) |
 | 3.3 | Compliance policies in Rego (GCP) | Can a computer read a plan and reject an unsafe one? | ✅ | [Read](docs/lab-3-3.md) |
 | 3.4 | Policy as code with Terraform via Conftest (AWS) | Can the same rule protect a different cloud? | ✅ | [Read](docs/lab-3-4.md) |
-| 4.3 | GRC evidence pipeline (AWS + GitHub Actions) | Can checks and proof run on every change? | ⏳ | |
+| 4.3 | GRC evidence pipeline (AWS + GitHub Actions) | Can checks and proof run on every change? | ✅ | [Read](docs/lab-4-3.md) |
 | 4.4 | Evidence management and chain of custody (AWS) | Can anyone verify the proof was not altered? | ⏳ | |
 | 5.2 | AWS security services baseline | Can AWS watch the account continuously? | ⏳ | |
 | 5.4 | GCP security services baseline | Can Google Cloud do the same? | ⏳ | |

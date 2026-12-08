@@ -1,0 +1,7 @@
+Lab 4.3 runs, 2026-12-08
+failure	demo-red-public-access	https://github.com/lfkaniak/cgep-labs/actions/runs/48105182216
+success	add-grc-gate	https://github.com/lfkaniak/cgep-labs/actions/runs/48104864737
+PR #1 MERGED	https://github.com/lfkaniak/cgep-labs/pull/1
+PR #2 CLOSED	https://github.com/lfkaniak/cgep-labs/pull/2
+PR #2 merge state while open: BLOCKED
+Branch protection on main: required check grc-gate, enforce_admins=false
