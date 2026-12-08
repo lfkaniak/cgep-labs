@@ -1,0 +1,4 @@
+$ verify-evidence.sh 48114439417
+Verified OK
+CHAIN INTACT for run 48114439417
+exit code: 0

@@ -38,7 +38,7 @@ Código e evidência ficam separados de propósito: o revisor encontra tudo o qu
 | 3.3 | Políticas de conformidade em Rego (GCP) | Um computador pode ler um plano e recusar o que é inseguro? | ✅ | [Ler](docs/lab-3-3.pt-BR.md) |
 | 3.4 | Política como código com Terraform via Conftest (AWS) | A mesma regra pode proteger outra nuvem? | ✅ | [Ler](docs/lab-3-4.pt-BR.md) |
 | 4.3 | Esteira de evidências de GRC (AWS + GitHub Actions) | Verificações e provas podem rodar a cada mudança? | ✅ | [Ler](docs/lab-4-3.pt-BR.md) |
-| 4.4 | Gestão de evidências e cadeia de custódia (AWS) | Qualquer pessoa pode verificar que a prova não foi alterada? | ⏳ | |
+| 4.4 | Gestão de evidências e cadeia de custódia (AWS) | Qualquer pessoa pode verificar que a prova não foi alterada? | ✅ | [Ler](docs/lab-4-4.pt-BR.md) |
 | 5.2 | Base de serviços de segurança da AWS | A AWS pode vigiar a conta continuamente? | ⏳ | |
 | 5.4 | Base de serviços de segurança do GCP | O Google Cloud pode fazer o mesmo? | ⏳ | |
 | 6.1 | Introdução ao OSCAL | Documentos de conformidade podem ser lidos por máquinas? | ⏳ | |

@@ -1,0 +1,11 @@
+Original bundle, signer = this repository: ACCEPTED
+Original bundle, signer required from another repository: REJECTED
+--- step 5: one change in a local copy
+sha256 matches sidecar: NO
+signature on tampered copy: REJECTED
+--- extra: can the file be overwritten inside the vault? (test copy under runs/tamper-test/)
+verify copy before overwrite: CHAIN INTACT
+overwrite of the locked key: ACCEPTED by S3 (new version)
+verify after overwriting the bundle: FAIL: SHA mismatch
+verify after also overwriting the .sha256: exit 1, rejected by the signature check
+original version still retrievable and identical: yes
