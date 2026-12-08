@@ -1,3 +1,5 @@
+**English (US)** · [Português (Brasil)](lab-2-3.pt-BR.md)
+
 # Lab 2.3: A storage box that is safe from day one (AWS S3)
 
 > Written with the Feynman method: explain it simply, then check where the simple explanation breaks.

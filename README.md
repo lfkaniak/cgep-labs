@@ -1,3 +1,5 @@
+**English (US)** · [Português (Brasil)](README.pt-BR.md)
+
 # cgep-labs
 
 Lab work for the **Certified GRC Engineering Professional (CGEP)** program by the [GRC Engineering Club](https://github.com/GRCEngClub/cgep-labs).
@@ -6,7 +8,7 @@ Compliance as code: infrastructure built with Terraform, controls enforced with 
 
 ## In plain words
 
-Companies promise to protect data. This repository practises how to **keep that promise automatically and prove it**:
+Companies promise to protect data. This repository practices how to **keep that promise automatically and prove it**:
 
 1. **Describe** safe infrastructure in text files, so safety does not depend on memory.
 2. **Check** the description against rules before anything is built.
@@ -43,7 +45,7 @@ Code and evidence are kept apart on purpose: a reviewer finds every artifact for
 
 ## AWS region
 
-The guides use `us-east-1`. This lab account sits under an AWS-managed organization whose service control policy denies resource creation outside `us-east-2`, so every AWS lab here runs in `us-east-2`.
+Picture a building where management opens only one floor for construction work. The guides use `us-east-1`. This lab account sits under an AWS-managed organization whose service control policy denies resource creation outside `us-east-2`, so every AWS lab here runs in `us-east-2`.
 
 ## Toolchain
 
@@ -51,7 +53,7 @@ Terraform · AWS CLI v2 · Google Cloud CLI · OPA · Conftest · Cosign
 
 ## Secret scanning
 
-A [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook blocks commits that contain credentials. This repo is public and stores Terraform evidence, so the check runs before every commit. Activate it once per clone:
+Think of a doorman who checks every bag before it leaves the house. A [gitleaks](https://github.com/gitleaks/gitleaks) pre-commit hook blocks commits that contain credentials. This repo is public and stores Terraform evidence, so the check runs before every commit. Activate it once per clone:
 
 ```bash
 git config core.hooksPath .githooks

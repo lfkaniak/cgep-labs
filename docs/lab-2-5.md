@@ -1,3 +1,5 @@
+**English (US)** · [Português (Brasil)](lab-2-5.pt-BR.md)
+
 # Lab 2.5: Proof that is hard to erase (AWS)
 
 > Written with the Feynman method: explain it simply, then check where the simple explanation breaks.
