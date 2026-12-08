@@ -43,33 +43,39 @@ Arquivos Terraform ──> terraform plan ──> plan.json ──> políticas �
 3. Ao disparar, ela acrescenta uma mensagem com o nome do recurso e o controle.
 4. Os **testes** entregam a cada regra um exemplo bom e um ruim, para provar que ela fica calada no primeiro e avisa no segundo.
 
-## Como sabemos que funciona
+## Parte 1: o que o lab pede
+
+| Exigência do lab | Resultado | Evidência |
+|---|---|---|
+| Três políticas, cada uma descrevendo seu controle | ✅ Feito | [`policies/`](../policies/) |
+| Um teste que passa e um que falha para cada política | ✅ 8 de 8 testes passam | [`opa-test-results.json`](../evidence/lab-3-3/opa-test-results.json) |
+| Os 4 problemas plantados no ambiente de teste são apontados | ✅ Os 4, e o bucket correto não gera aviso | [`deny-results.txt`](../evidence/lab-3-3/deny-results.txt) |
+| Passo 8: corrigir o ambiente e todas as listas esvaziam | ✅ Com um passo que o guia não menciona | [`step8-fixed.txt`](../evidence/lab-3-3/step8-fixed.txt) |
+| Lista das políticas com controle, severidade e correção | ✅ Feito | [`policies/README.md`](../policies/README.md) |
 
 Executado em 08/12/2026.
 
-| Verificação | Resultado | Arquivo |
+**Sobre o passo 8.** O guia manda corrigir os três buckets e diz que então todas as listas voltam vazias. Na minha execução o firewall aberto continuou apontado, como deve ser. As três listas só esvaziaram depois que também restringi a origem do firewall (para `35.235.240.0/20`). Remover a regra também resolveria. O ambiente de teste do repositório mantém os defeitos de propósito, porque é ele que demonstra a detecção.
+
+**Como executei.** O plano foi gerado sem um projeto real no Google Cloud: um nome de projeto fictício e um token de acesso falso, o que basta porque nada é lido nem criado na nuvem. Um plano real contra um ambiente existente poderia ser diferente.
+
+## Parte 2: pontos de atenção adicionais (extra, além do lab)
+
+O lab **não** pede isto. Acrescentei para aprender onde as regras param. Passar na verificação significa "minhas regras não acharam nada", e não "isto está seguro".
+
+| Área | O que acontece | Exemplos |
 |---|---|---|
-| Testes das regras | 8 de 8 passam | [`opa-test-results.json`](../evidence/lab-3-3/opa-test-results.json) |
-| Regras contra o ambiente de teste | Os 4 problemas plantados são apontados, o bucket correto não gera aviso | [`deny-results.txt`](../evidence/lab-3-3/deny-results.txt) |
-| Busca por pontos cegos | O caso básico é pego, 4 variações passam | [`gap-probes.txt`](../evidence/lab-3-3/gap-probes.txt) |
+| 🔴 Firewall | Aberturas inseguras passam | faixa de portas `20-25`; todas as portas TCP; protocolo `all`; IPv6 `::/0`; o mundo dividido em duas metades; `direction` omitido (o padrão é entrada); firewall dentro de módulo; regra de política de firewall de rede |
+| 🔴 Módulos | Recursos dois módulos abaixo são invisíveis às três regras | bucket sem criptografia, público ou sem rótulos |
+| 🔴 Outros caminhos | Acesso concedido fora das configurações do bucket não é examinado | uma permissão que entrega o bucket a `allUsers` |
+| 🟠 Verificação rasa | A presença é conferida, o conteúdo não | qualquer texto como nome de chave; rótulos vazios; tipos de recurso não listados, como tópicos Pub/Sub |
+| 🟠 Aprovação silenciosa | Um arquivo que não é um plano não gera achado | uma entrada vazia `{}` passa nas três |
+| 🟡 Falsos alarmes | Configurações aceitáveis são apontadas | uma regra de firewall desativada; rótulos aplicados pelo `default_labels` do provedor |
+| 🟡 Testes | Os testes não protegem tudo | retirar a verificação de módulo do SC-28 continua dando 8 de 8 |
 
-## Onde a explicação simples falha
+**Como isso foi conferido.** [`scripts/probe-lab-3-3.ts`](../scripts/probe-lab-3-3.ts) entrega às regras entradas montadas à mão; a saída está em [`gap-probes.txt`](../evidence/lab-3-3/gap-probes.txt). Os casos do `direction` omitido e do `default_labels` também foram confirmados com planos reais do Terraform. O caso da retirada do teste foi executado em uma cópia temporária. O comportamento da nuvem em si não foi testado: por exemplo, a prevenção de acesso público no bucket pode ainda bloquear uma permissão pública. A lista **não é exaustiva**.
 
-Esta é a seção mais importante. Passar na verificação significa "minhas regras não acharam nada", e não "isto está seguro".
-
-**A regra de firewall deixa passar estes casos perigosos** (cada um foi testado):
-
-- uma **faixa** de portas que inclui a 22, como `20-25`;
-- uma regra que abre **todas as portas TCP** sem listar nenhuma;
-- o mundo inteiro escrito em **IPv6** (`::/0`);
-- um firewall aberto criado **dentro de um módulo**.
-
-Além disso:
-
-- A regra de rótulos só olha buckets, máquinas virtuais e discos.
-- A regra de criptografia confere se o bloco de criptografia existe, e não qual chave vai parar nele. No momento do plano a chave muitas vezes ainda não é conhecida.
-- O guia do lab diz que corrigir os buckets esvazia todas as listas. Na minha execução, corrigir os três buckets zerou SC-28 e CM-6, mas o firewall aberto continuou apontado, como deve ser.
-- O plano foi gerado **sem um projeto real no Google Cloud**: um nome de projeto fictício e um token de acesso falso, o que basta porque nada é lido nem criado na nuvem. Um plano real contra um ambiente existente poderia ser diferente.
+As políticas são mantidas exatamente como o lab as fornece.
 
 ## Glossário
 

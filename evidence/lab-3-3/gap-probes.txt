@@ -1,5 +1,23 @@
-CAUGHT  baseline: tcp port 22 open to the world
-MISSED  port range 20-25 (contains 22)
-MISSED  all TCP ports (no ports listed)
-MISSED  IPv6 open to the world (::/0)
-MISSED  open firewall inside a module
+CAUGHT      sc28 control: bucket without encryption
+CAUGHT      ac3  control: SSH open to the world
+CAUGHT      cm6  control: bucket without labels
+CAUGHT      sc28 control: unencrypted bucket one module deep
+MISSED      sc28 key name is arbitrary text
+MISSED      sc28 unencrypted bucket two modules deep
+MISSED      ac3  public bucket two modules deep
+MISSED      ac3  IAM grants a bucket to allUsers
+MISSED      ac3  port range 20-25
+MISSED      ac3  all TCP ports (none listed)
+MISSED      ac3  protocol 'all'
+MISSED      ac3  world in IPv6 (::/0)
+MISSED      ac3  world split into two halves
+MISSED      ac3  'direction' omitted (default is ingress)
+MISSED      ac3  open firewall inside a module
+MISSED      ac3  same opening via a network firewall policy rule
+FALSE ALARM ac3  disabled firewall rule
+MISSED      cm6  labels present but empty
+MISSED      cm6  unlabeled Pub/Sub topic (type not listed)
+MISSED      cm6  unlabeled bucket two modules deep
+MISSED      sc28 input is not a plan at all ({})
+MISSED      ac3  input is not a plan at all ({})
+MISSED      cm6  input is not a plan at all ({})

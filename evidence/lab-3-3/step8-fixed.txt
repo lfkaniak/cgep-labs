@@ -1,0 +1,7 @@
+Step 8: three buckets fixed AND firewall source narrowed to 35.235.240.0/20 (temporary copy of the fixture)
+=== data.compliance.sc28.deny
+[]
+=== data.compliance.ac3.deny
+[]
+=== data.compliance.cm6.deny
+[]

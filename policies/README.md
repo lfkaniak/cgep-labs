@@ -10,7 +10,7 @@ Plain-language explanation: [English (US)](../docs/lab-3-3.md) · [Português (B
 | `ac3_no_public.rego` | GCP | AC-3 | critical | Turn on uniform access and public access prevention; narrow firewall source ranges |
 | `cm6_required_tags.rego` | GCP | CM-6 | medium | Add the labels `project`, `environment`, `managed_by`, `compliance_scope` |
 
-Known blind spots of the firewall rule are listed in the explanation page.
+Additional points of attention for all three rules (beyond what the lab asks) are in part 2 of the explanation page.
 
 ```bash
 opa test -v policies/

@@ -43,33 +43,39 @@ Terraform files ──> terraform plan ──> plan.json ──> policies ──
 3. When it fires, it adds a message naming the resource and the control.
 4. **Tests** feed each rule a good example and a bad one, to prove it stays quiet on the first and speaks up on the second.
 
-## How we know it works
+## Part 1: what the lab asks for
+
+| Lab requirement | Result | Evidence |
+|---|---|---|
+| Three policies, each describing its control | ✅ Done | [`policies/`](../policies/) |
+| A passing and a failing test for each policy | ✅ 8 of 8 tests pass | [`opa-test-results.json`](../evidence/lab-3-3/opa-test-results.json) |
+| The 4 problems planted in the test bed are flagged | ✅ All 4, and the good bucket is silent | [`deny-results.txt`](../evidence/lab-3-3/deny-results.txt) |
+| Step 8: fix the test bed and every list empties | ✅ After one step the guide does not mention | [`step8-fixed.txt`](../evidence/lab-3-3/step8-fixed.txt) |
+| A list of the policies with control, severity and fix | ✅ Done | [`policies/README.md`](../policies/README.md) |
 
 Run on 2026-12-08.
 
-| Check | Result | File |
+**About step 8.** The guide says to fix the three buckets and that every list then comes back empty. In my run the open firewall was still flagged, as it should be. All three lists emptied only after I also narrowed the firewall source (to `35.235.240.0/20`). Removing the rule would also work. The committed test bed keeps its defects on purpose, because it demonstrates detection.
+
+**How I ran it.** The plan was generated without a real Google Cloud project: a placeholder project name and a fake access token, which is enough because nothing is read from or created in the cloud. A real plan against an existing environment could differ.
+
+## Part 2: additional points of attention (extra, beyond the lab)
+
+The lab does **not** ask for this. I added it to learn where the rules stop. A passing check means "my rules found nothing", not "this is safe".
+
+| Area | What happens | Examples |
 |---|---|---|
-| Rule tests | 8 of 8 pass | [`opa-test-results.json`](../evidence/lab-3-3/opa-test-results.json) |
-| Rules against the test bed | The 4 planted problems are flagged, the good bucket is silent | [`deny-results.txt`](../evidence/lab-3-3/deny-results.txt) |
-| Looking for blind spots | The basic case is caught, 4 variations are missed | [`gap-probes.txt`](../evidence/lab-3-3/gap-probes.txt) |
+| 🔴 Firewall | Unsafe openings pass | port range `20-25`; all TCP ports; protocol `all`; IPv6 `::/0`; the world split into two halves; `direction` omitted (the default is incoming); firewall inside a module; a network firewall policy rule |
+| 🔴 Modules | Resources nested two modules deep are invisible to all three rules | unencrypted, public or unlabeled bucket |
+| 🔴 Other paths | Access granted outside the bucket settings is not examined | a permission granting the bucket to `allUsers` |
+| 🟠 Shallow checks | Presence is checked, content is not | any text as key name; empty labels; resource types not listed, such as Pub/Sub topics |
+| 🟠 Silent pass | A file that is not a plan produces no finding | an empty input `{}` passes all three |
+| 🟡 False alarms | Acceptable setups are flagged | a disabled firewall rule; labels applied by the provider's `default_labels` |
+| 🟡 Tests | The tests do not protect everything | removing the module check from SC-28 still gives 8 of 8 |
 
-## Where the simple explanation breaks
+**How this was checked.** [`scripts/probe-lab-3-3.ts`](../scripts/probe-lab-3-3.ts) feeds the rules hand-built inputs; its output is [`gap-probes.txt`](../evidence/lab-3-3/gap-probes.txt). The omitted `direction` and the `default_labels` cases were also confirmed with real Terraform plans. The test-removal case was run on a temporary copy. Cloud behavior itself was not tested: for example, public access prevention on a bucket may still block a public permission. The list is **not exhaustive**.
 
-This is the most important section. A passing check means "my rules found nothing", not "this is safe".
-
-**The firewall rule misses these dangerous cases** (each one was tested):
-
-- a port **range** that includes 22, such as `20-25`;
-- a rule that opens **all TCP ports** without listing any;
-- the world written in **IPv6** (`::/0`);
-- an open firewall created **inside a module**.
-
-Also:
-
-- The label rule only looks at buckets, virtual machines and disks.
-- The encryption rule checks that the encryption block exists, not which key ends up in it. At planning time the key is often not known yet.
-- The lab guide says that fixing the buckets empties every list. In my run, fixing the three buckets cleared SC-28 and CM-6, but the open firewall was still flagged, as it should be.
-- The plan was generated **without a real Google Cloud project**: a placeholder project name and a fake access token, which is enough because nothing is read from or created in the cloud. A real plan against an existing environment could differ.
+The policies are kept exactly as the lab provides them.
 
 ## Words used
 
