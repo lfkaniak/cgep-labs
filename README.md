@@ -42,7 +42,7 @@ Code and evidence are kept apart on purpose: a reviewer finds every artifact for
 | 4.4 | Evidence management and chain of custody (AWS) | Can anyone verify the proof was not altered? | ✅ | [Read](docs/lab-4-4.md) |
 | 5.2 | AWS security services baseline | Can AWS watch the account continuously? | ✅ | [Read](docs/lab-5-2.md) |
 | 5.4 | GCP security services baseline | Can Google Cloud do the same? | ⏳ | |
-| 6.1 | Introduction to OSCAL | Can compliance documents be read by machines? | ⏳ | |
+| 6.1 | Introduction to OSCAL | Can compliance documents be read by machines? | ✅ | [Read](docs/lab-6-1.md) |
 
 ## AWS region
 
@@ -50,7 +50,7 @@ Picture a building where management opens only one floor for construction work. 
 
 ## Toolchain
 
-Terraform · AWS CLI v2 · Google Cloud CLI · OPA · Conftest · Cosign
+Terraform · AWS CLI v2 · Google Cloud CLI · OPA · Conftest · Cosign · compliance-trestle
 
 ## Secret scanning
 

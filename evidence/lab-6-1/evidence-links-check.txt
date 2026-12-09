@@ -1,0 +1,14 @@
+sc-28  200       https://github.com/lfkaniak/cgep-labs/actions/runs/48114439417
+sc-28  200       https://github.com/lfkaniak/cgep-labs/blob/main/evidence/lab-4-4/receipt.json
+sc-28  200       https://search.sigstore.dev/?logIndex=4300005045 | signed hash matches evidence-sha256
+ac-3   200       https://github.com/lfkaniak/cgep-labs/actions/runs/48114439417
+ac-3   200       https://github.com/lfkaniak/cgep-labs/blob/main/evidence/lab-4-4/receipt.json
+ac-3   200       https://search.sigstore.dev/?logIndex=4300005045 | signed hash matches evidence-sha256
+au-3   200       https://github.com/lfkaniak/cgep-labs/actions/runs/48114439417
+au-3   200       https://github.com/lfkaniak/cgep-labs/blob/main/evidence/lab-4-4/receipt.json
+au-3   200       https://search.sigstore.dev/?logIndex=4300005045 | signed hash matches evidence-sha256
+cm-6   200       https://github.com/lfkaniak/cgep-labs/actions/runs/48114439417
+cm-6   200       https://github.com/lfkaniak/cgep-labs/blob/main/evidence/lab-4-4/receipt.json
+cm-6   200       https://search.sigstore.dev/?logIndex=4300005045 | signed hash matches evidence-sha256
+
+ALL EVIDENCE LINKS RESOLVE

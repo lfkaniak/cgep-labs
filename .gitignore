@@ -18,3 +18,6 @@ crash.log
 *.key
 .aws/
 credentials
+
+# OSCAL authoring workspace (Lab 6.1)
+.trestle-work/

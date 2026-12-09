@@ -1,0 +1,8 @@
+# Lab 6.1 traversal, performed offline, 2026-12-09T18:49:52Z
+# Start: oscal/components/compliant-s3.json, requirement sc-28, link rel=evidence -> run 48114439417
+claimed sha256 (OSCAL): fd3621db41996424b74988f40f8cf270162aa3e3b006b4792e4f4b295b75ca38
+recomputed sha256     : fd3621db41996424b74988f40f8cf270162aa3e3b006b4792e4f4b295b75ca38
+SHA-256 MATCH
+
+cosign verify-blob (identity restricted to this repository's grc-gate workflow):
+Verified OK

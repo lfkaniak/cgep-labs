@@ -1,0 +1,219 @@
+{
+  "component-definition": {
+    "uuid": "95826e60-1378-4f13-89c3-3f2e263973ee",
+    "metadata": {
+      "title": "compliant-s3 module v1",
+      "last-modified": "2026-12-09T18:49:00.139+00:00",
+      "version": "1.0.0",
+      "oscal-version": "1.2.1",
+      "roles": [
+        {
+          "id": "provider",
+          "title": "Provider"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "338b18c4-80ef-42c1-a853-961604713458",
+          "type": "organization",
+          "name": "lfkaniak (cgep-labs)"
+        }
+      ]
+    },
+    "components": [
+      {
+        "uuid": "e1b36b7e-a133-4bd7-92a0-ecdf78158bbf",
+        "type": "software",
+        "title": "compliant-s3",
+        "description": "Reusable Terraform pattern for an AWS S3 primary bucket plus a dedicated access-log bucket. Hardcodes server-side encryption, versioning, public access block, access logging, and required compliance tags.",
+        "purpose": "Provide a compliant-by-default S3 primitive that any team can adopt with three lines of consumer Terraform.",
+        "props": [
+          {
+            "name": "terraform-module-path",
+            "ns": "https://github.com/lfkaniak/cgep-labs/ns/oscal",
+            "value": "terraform/primitives/compliant-s3"
+          },
+          {
+            "name": "evidence-bundle-key",
+            "ns": "https://github.com/lfkaniak/cgep-labs/ns/oscal",
+            "value": "runs/48114439417/evidence-48114439417-5e37d2b63a4be6008fa2853f0c9971d9c6e54c22.tar.gz"
+          },
+          {
+            "name": "evidence-storage-note",
+            "ns": "https://github.com/lfkaniak/cgep-labs/ns/oscal",
+            "value": "The S3 evidence vault was destroyed on 2026-12-09 after its retention expired. The signed bundle is verifiable offline: compare the SHA-256 above and run cosign verify-blob against the Sigstore bundle. The Rekor entry and the GitHub run remain public."
+          }
+        ],
+        "responsible-roles": [
+          {
+            "role-id": "provider",
+            "party-uuids": [
+              "338b18c4-80ef-42c1-a853-961604713458"
+            ]
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "7392e3ba-52e2-45ca-bad8-312f6ff437fa",
+            "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.5.0/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json",
+            "description": "Implementation of NIST SP 800-53 Rev 5 controls satisfied by this module.",
+            "implemented-requirements": [
+              {
+                "uuid": "113fb2db-bfd3-4696-9113-2c8e8c3d9127",
+                "control-id": "sc-28",
+                "description": "AES-256 server-side encryption is enforced on the primary bucket. Hardcoded; consumers cannot override it.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "ns": "https://github.com/lfkaniak/cgep-labs/ns/oscal",
+                    "value": "aws_s3_bucket_server_side_encryption_configuration.primary"
+                  },
+                  {
+                    "name": "evidence-sha256",
+                    "ns": "https://github.com/lfkaniak/cgep-labs/ns/oscal",
+                    "value": "fd3621db41996424b74988f40f8cf270162aa3e3b006b4792e4f4b295b75ca38"
+                  }
+                ],
+                "links": [
+                  {
+                    "rel": "evidence",
+                    "href": "https://github.com/lfkaniak/cgep-labs/actions/runs/48114439417",
+                    "text": "GitHub Actions run 48114439417 that planned, gated, signed and uploaded the bundle."
+                  },
+                  {
+                    "rel": "evidence",
+                    "href": "https://github.com/lfkaniak/cgep-labs/blob/main/evidence/lab-4-4/receipt.json",
+                    "text": "Receipt: bundle key, S3 version id and SHA-256 recorded at upload."
+                  },
+                  {
+                    "rel": "evidence",
+                    "href": "https://search.sigstore.dev/?logIndex=4300005045",
+                    "text": "Public Sigstore (Rekor) entry for the bundle signature, logIndex 4300005045."
+                  }
+                ]
+              },
+              {
+                "uuid": "afc4295b-a0ca-48a4-9b0d-b1b4913f6c3e",
+                "control-id": "ac-3",
+                "description": "All four S3 public access blocks are enabled on the primary bucket, so access cannot be granted to the public.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "ns": "https://github.com/lfkaniak/cgep-labs/ns/oscal",
+                    "value": "aws_s3_bucket_public_access_block.primary"
+                  },
+                  {
+                    "name": "evidence-sha256",
+                    "ns": "https://github.com/lfkaniak/cgep-labs/ns/oscal",
+                    "value": "fd3621db41996424b74988f40f8cf270162aa3e3b006b4792e4f4b295b75ca38"
+                  }
+                ],
+                "links": [
+                  {
+                    "rel": "evidence",
+                    "href": "https://github.com/lfkaniak/cgep-labs/actions/runs/48114439417",
+                    "text": "GitHub Actions run 48114439417 that planned, gated, signed and uploaded the bundle."
+                  },
+                  {
+                    "rel": "evidence",
+                    "href": "https://github.com/lfkaniak/cgep-labs/blob/main/evidence/lab-4-4/receipt.json",
+                    "text": "Receipt: bundle key, S3 version id and SHA-256 recorded at upload."
+                  },
+                  {
+                    "rel": "evidence",
+                    "href": "https://search.sigstore.dev/?logIndex=4300005045",
+                    "text": "Public Sigstore (Rekor) entry for the bundle signature, logIndex 4300005045."
+                  }
+                ]
+              },
+              {
+                "uuid": "eae9c8fd-c3af-4cce-bc34-1c7ba89299b2",
+                "control-id": "au-3",
+                "description": "Server access logging writes the content of access events for the primary bucket to a dedicated, encrypted log bucket under access-logs/.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "ns": "https://github.com/lfkaniak/cgep-labs/ns/oscal",
+                    "value": "aws_s3_bucket_logging.primary"
+                  },
+                  {
+                    "name": "evidence-sha256",
+                    "ns": "https://github.com/lfkaniak/cgep-labs/ns/oscal",
+                    "value": "fd3621db41996424b74988f40f8cf270162aa3e3b006b4792e4f4b295b75ca38"
+                  }
+                ],
+                "links": [
+                  {
+                    "rel": "evidence",
+                    "href": "https://github.com/lfkaniak/cgep-labs/actions/runs/48114439417",
+                    "text": "GitHub Actions run 48114439417 that planned, gated, signed and uploaded the bundle."
+                  },
+                  {
+                    "rel": "evidence",
+                    "href": "https://github.com/lfkaniak/cgep-labs/blob/main/evidence/lab-4-4/receipt.json",
+                    "text": "Receipt: bundle key, S3 version id and SHA-256 recorded at upload."
+                  },
+                  {
+                    "rel": "evidence",
+                    "href": "https://search.sigstore.dev/?logIndex=4300005045",
+                    "text": "Public Sigstore (Rekor) entry for the bundle signature, logIndex 4300005045."
+                  }
+                ]
+              },
+              {
+                "uuid": "ab07cb6d-7ee7-4494-b04b-e4987ec053cb",
+                "control-id": "cm-6",
+                "description": "Required compliance tags (Project, Environment, ManagedBy, ComplianceScope) are applied to every resource through the provider default_tags.",
+                "props": [
+                  {
+                    "name": "implementation-status",
+                    "value": "implemented"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "ns": "https://github.com/lfkaniak/cgep-labs/ns/oscal",
+                    "value": "aws_s3_bucket.primary (tags_all from provider default_tags)"
+                  },
+                  {
+                    "name": "evidence-sha256",
+                    "ns": "https://github.com/lfkaniak/cgep-labs/ns/oscal",
+                    "value": "fd3621db41996424b74988f40f8cf270162aa3e3b006b4792e4f4b295b75ca38"
+                  }
+                ],
+                "links": [
+                  {
+                    "rel": "evidence",
+                    "href": "https://github.com/lfkaniak/cgep-labs/actions/runs/48114439417",
+                    "text": "GitHub Actions run 48114439417 that planned, gated, signed and uploaded the bundle."
+                  },
+                  {
+                    "rel": "evidence",
+                    "href": "https://github.com/lfkaniak/cgep-labs/blob/main/evidence/lab-4-4/receipt.json",
+                    "text": "Receipt: bundle key, S3 version id and SHA-256 recorded at upload."
+                  },
+                  {
+                    "rel": "evidence",
+                    "href": "https://search.sigstore.dev/?logIndex=4300005045",
+                    "text": "Public Sigstore (Rekor) entry for the bundle signature, logIndex 4300005045."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

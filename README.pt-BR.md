@@ -42,7 +42,7 @@ Código e evidência ficam separados de propósito: o revisor encontra tudo o qu
 | 4.4 | Gestão de evidências e cadeia de custódia (AWS) | Qualquer pessoa pode verificar que a prova não foi alterada? | ✅ | [Ler](docs/lab-4-4.pt-BR.md) |
 | 5.2 | Base de serviços de segurança da AWS | A AWS pode vigiar a conta continuamente? | ✅ | [Ler](docs/lab-5-2.pt-BR.md) |
 | 5.4 | Base de serviços de segurança do GCP | O Google Cloud pode fazer o mesmo? | ⏳ | |
-| 6.1 | Introdução ao OSCAL | Documentos de conformidade podem ser lidos por máquinas? | ⏳ | |
+| 6.1 | Introdução ao OSCAL | Documentos de conformidade podem ser lidos por máquinas? | ✅ | [Ler](docs/lab-6-1.pt-BR.md) |
 
 ## Região da AWS
 
@@ -50,7 +50,7 @@ Pense em um prédio onde a administração só libera um andar para obras. Os gu
 
 ## Ferramentas
 
-Terraform · AWS CLI v2 · Google Cloud CLI · OPA · Conftest · Cosign
+Terraform · AWS CLI v2 · Google Cloud CLI · OPA · Conftest · Cosign · compliance-trestle
 
 ## Varredura de segredos
 

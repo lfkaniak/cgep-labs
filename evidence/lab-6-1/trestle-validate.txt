@@ -1,0 +1,16 @@
+# Lab 6.1 trestle validation, 2026-12-09T18:49:50Z
+# Trestle version v5.2.2 based on OSCAL version 1.2.1
+
+## component definition
+VALID: Model .trestle-work/component-definitions/compliant-s3-v1/component-definition.json passed the Validator to confirm the model passes all registered validation tests.
+
+## profile
+VALID: Model .trestle-work/profiles/cge-p-minimum/profile.json passed the Validator to confirm the model passes all registered validation tests.
+
+## profile-resolve (catalog pinned to NIST oscal-content v1.5.0)
+exit code: 0
+resolved controls: ac-3, au-3, cm-6, sc-28
+
+## resolved catalog
+trestle.core.links_validator:73 WARNING: Resources have 29 uuids and 9 are not referenced by model.
+VALID: Model .trestle-work/catalogs/cge-p-minimum-resolved/catalog.json passed the Validator to confirm the model passes all registered validation tests.
